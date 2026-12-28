@@ -1,3 +1,22 @@
+# Gekko App
+
+Organización basada en la app MD Capital (`mdappdash`):
+
+| Carpeta / archivo | Responsabilidad |
+| --- | --- |
+| `src/app/` | Entradas de rutas de Expo Router. |
+| `src/modules/<modulo>/*.tsx` | Presentación de cada pantalla. |
+| `*.styles.ts` | Diseño y estilos. |
+| `*.logic.ts` | Procesos, estado y eventos `handle`. |
+| `*.types.ts` | Contratos de datos y propiedades cuando se requieren. |
+| `src/services/` | Consultas a la API y almacenamiento. |
+| `src/contexts/` | Sesión compartida entre pantallas. |
+| `src/components/` | Componentes compartidos y entradas de compatibilidad. |
+
+La dirección del directorio de conexiones está en
+`src/services/connection/connection.config.ts`. La sesión y la conexión conservan
+sus claves de almacenamiento anteriores; no es necesario vincular de nuevo por esta reorganización.
+
 # Welcome to your Expo app 👋
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).

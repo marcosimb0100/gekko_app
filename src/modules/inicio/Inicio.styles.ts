@@ -1,0 +1,27 @@
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: '#F1F5F9' },
+  scroll: { paddingHorizontal: 20, paddingTop: 24, paddingBottom: 36, alignItems: 'center' },
+  content: { width: '100%', maxWidth: 1060, gap: 24 },
+  hero: { backgroundColor: '#E4F6F8', borderRadius: 24, padding: 30, borderWidth: 1, borderColor: '#C9EAEE', gap: 18 },
+  badge: { alignSelf: 'flex-start', backgroundColor: '#FFFFFF', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 7 },
+  badgeText: { color: '#00879D', fontSize: 11, fontWeight: '700', letterSpacing: 2 },
+  title: { color: '#243746', fontSize: 38, lineHeight: 45, fontWeight: '700' },
+  description: { color: '#526D82', fontSize: 15, lineHeight: 24, maxWidth: 560 },
+  heroFooter: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },
+  dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#00B4CF' },
+  caption: { color: '#526D82', fontSize: 12 },
+  sectionHeading: { gap: 6 },
+  heading: { fontSize: 21, fontWeight: '600', color: '#243746' },
+  subheading: { fontSize: 13, color: '#64748B' },
+  modules: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
+  card: { flexGrow: 1, flexBasis: 260, padding: 23, borderRadius: 16, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#DDE6EF', gap: 12 },
+  icon: { width: 42, height: 42, borderRadius: 12, backgroundColor: '#E7FBFE', alignItems: 'center', justifyContent: 'center' },
+  iconText: { color: '#00A9C2', fontSize: 14, fontWeight: '700' },
+  cardTitle: { color: '#243746', fontSize: 17, fontWeight: '600' },
+  cardText: { color: '#64748B', fontSize: 13, lineHeight: 21 },
+  notice: { backgroundColor: '#FFFFFF', borderRadius: 16, padding: 22, borderWidth: 1, borderColor: '#DDE6EF', gap: 6 },
+  noticeTitle: { color: '#243746', fontSize: 14, fontWeight: '600' },
+  footer: { color: '#648093', fontSize: 12, textAlign: 'center', marginTop: 8 },
+});
