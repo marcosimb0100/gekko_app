@@ -1,3 +1,4 @@
+import { apiForCompany, environment } from '@/constants/connection';
 import { authService } from '@/services/auth/auth.service';
 import { useEffect, useState } from 'react';
 import { storageService } from '@/services/storage/storage.service';
@@ -12,10 +13,9 @@ export function useLogin({ connection, onUnlink }: Pick<LoginProps, 'connection'
   const [remember, setRemember] = useState(false);
   const [restoring, setRestoring] = useState(true);
   const [session, setSession] = useState<Session | null>(null);
-  // Durante las pruebas se utiliza la dirección local del registro validado.
-  const apiUrl = connection.url_local.replace(/\/+$/, '');
+  const apiUrl = apiForCompany(connection);
 
-  const sessionKey = `gekko.session.${connection.clave}`;
+  const sessionKey = `gekko.session.${environment}.${connection.clave}`;
 
   useEffect(() => {
     const controller = new AbortController();

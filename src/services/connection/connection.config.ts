@@ -1,2 +1,4 @@
-export const CONNECTION_STORAGE_KEY = 'gekko.connection';
-export const DIRECTORY_URL = 'http://17.90.1.50:7509/api/app/conexiones/resolver';
+import { directoryUrl, environment } from '@/constants/connection';
+
+export const CONNECTION_STORAGE_KEY = 'gekko.connection.' + environment;
+export const DIRECTORY_URL = directoryUrl + '/api/app/conexiones/resolver';

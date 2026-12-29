@@ -1,3 +1,4 @@
+import { apiForCompany } from '@/constants/connection';
 import type { Connection } from '@/services/auth/auth.types';
 import { DIRECTORY_URL } from './connection.config';
 
@@ -10,7 +11,7 @@ export const connectionService = {
     const result = await response.json();
     if (!response.ok) throw new Error(result.mensaje || 'No fue posible validar la clave.');
     const value: Connection = result.datos;
-    if (!value.clave || !value.url_local || !value.url_https) throw new Error('La conexión está incompleta.');
+    if (!value.clave || !apiForCompany(value)) throw new Error('La conexión está incompleta.');
     return value;
   },
 };

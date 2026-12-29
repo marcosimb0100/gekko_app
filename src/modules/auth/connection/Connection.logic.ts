@@ -1,3 +1,4 @@
+import { apiForCompany } from '@/constants/connection';
 import { connectionService } from '@/services/connection/connection.service';
 import { CONNECTION_STORAGE_KEY as STORAGE_KEY } from '@/services/connection/connection.config';
 import { useEffect, useRef, useState } from 'react';
@@ -19,11 +20,12 @@ export function useConnection() {
         const saved = await storageService.get(STORAGE_KEY);
         if (saved) {
           const value = JSON.parse(saved);
-          if (value.clave && value.url_local && value.url_https) {
+          if (value.clave && apiForCompany(value)) {
             setConnection(value);
             // Recupera el nombre incluso para conexiones guardadas antes de agregar empresa.
             void connectionService.resolve(value.clave).then(async updatedConnection => {
               if (current !== generation.current) return;
+              if (updatedConnection.clave !== value.clave) return;
               setConnection(updatedConnection);
               const updated = JSON.stringify(updatedConnection);
               await storageService.set(STORAGE_KEY, updated);
@@ -57,7 +59,7 @@ export function useConnection() {
     } catch (reason) {
       setError(reason instanceof Error && reason.name !== 'AbortError'
         && reason.message !== 'Failed to fetch' ? reason.message
-        : 'No fue posible conectar con la API local. Revisa tu conexión de red.');
+        : 'No fue posible conectar con la API. Revisa tu conexión de red.');
     } finally { clearTimeout(timeout); setBusy(false); }
   }
 
