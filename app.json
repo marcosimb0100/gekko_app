@@ -10,13 +10,21 @@
     "ios": {
       "bundleIdentifier": "mx.app.gekko",
       "googleServicesFile": "./GoogleService-Info.plist",
-      "entitlements": {"aps-environment": "development"},
-      "infoPlist": {"UIBackgroundModes": ["remote-notification"]},
+      "entitlements": {
+        "aps-environment": "development"
+      },
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "remote-notification"
+        ]
+      },
       "icon": "./assets/expo.icon"
     },
     "android": {
       "package": "mx.app.gekko",
-      "permissions": ["android.permission.POST_NOTIFICATIONS"],
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS"
+      ],
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -43,11 +51,25 @@
       "expo-secure-store",
       "@react-native-firebase/app",
       "@react-native-firebase/messaging",
-      ["expo-build-properties", {"ios": {
-      "bundleIdentifier": "mx.app.gekko",
-      "googleServicesFile": "./GoogleService-Info.plist",
-      "entitlements": {"aps-environment": "development"},
-      "infoPlist": {"UIBackgroundModes": ["remote-notification"]},"useFrameworks": "static"}}]
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "bundleIdentifier": "mx.app.gekko",
+            "googleServicesFile": "./GoogleService-Info.plist",
+            "entitlements": {
+              "aps-environment": "development"
+            },
+            "infoPlist": {
+              "UIBackgroundModes": [
+                "remote-notification"
+              ]
+            },
+            "useFrameworks": "static"
+          }
+        }
+      ],
+      "./plugins/withGekkoNotification"
     ],
     "experiments": {
       "typedRoutes": true,

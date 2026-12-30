@@ -17,6 +17,8 @@ export const styles = StyleSheet.create({
   dialog: { width: '100%', maxWidth: 520, maxHeight: '85%', backgroundColor: '#FFFFFF', padding: 22, borderRadius: 20, gap: 20 },
   title: { fontSize: 20, fontWeight: '600', color: '#263744' }, text: { fontSize: 13, lineHeight: 21, color: '#52677B' },
   notices: { maxHeight: 450 }, notice: { padding: 16, gap: 10, borderWidth: 1, borderColor: '#DDE6EF', borderRadius: 12, marginBottom: 12 }, newNotice: { backgroundColor: '#EEFCFE' },
+  noticeHeading: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  noticeLogo: { width: 64, height: 24 },
   noticeTitle: { fontSize: 14, fontWeight: '600', color: '#263744' }, date: { color: '#64748B', fontSize: 11 },
   confirm: { backgroundColor: '#00ACC1', borderRadius: 8, padding: 14, alignItems: 'center' }, white: { color: '#FFFFFF', fontWeight: '600' },
 });

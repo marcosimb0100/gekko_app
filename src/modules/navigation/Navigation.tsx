@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Tabs, TabList, TabTrigger, TabSlot } from 'expo-router/ui';
-import { ActivityIndicator, Modal, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from './Navigation.logic';
 import { styles } from './Navigation.styles';
@@ -37,7 +37,7 @@ export default function AppNavigation() {
           {error ? <Text accessibilityRole="alert" style={styles.exit}>{error}</Text> : null}
           {busy ? <ActivityIndicator color="#00ACC1" /> : null}
           <ScrollView style={styles.notices}>{items.map(item => <View key={item._id} style={[styles.notice, !item.leida && styles.newNotice]}>
-            <Text style={styles.noticeTitle}>{item.titulo}</Text><Text style={styles.text}>{item.mensaje}</Text>
+            <View style={styles.noticeHeading}><Image source={require('../../../assets/images/logo-gekko.png')} style={styles.noticeLogo} resizeMode="contain" accessibilityLabel="Gekko" /><Text style={styles.noticeTitle}>{item.titulo}</Text></View><Text style={styles.text}>{item.mensaje}</Text>
             <Text style={styles.date}>{item.fecha ? new Date(item.fecha).toLocaleString('es-MX') : ''}</Text>
             {!item.leida ? <Pressable disabled={busy} onPress={() => void handleRead(item)}><Text style={styles.actionText}>Marcar leída</Text></Pressable> : null}
           </View>)}{!items.length && !busy && !error ? <Text style={styles.text}>No tienes notificaciones.</Text> : null}</ScrollView>
