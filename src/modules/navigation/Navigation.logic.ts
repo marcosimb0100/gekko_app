@@ -1,5 +1,7 @@
+import { DeviceEventEmitter } from 'react-native';
 import { notificationsService } from '@/services/notifications/notifications.service';
-import { useContext, useEffect, useState } from 'react';
+import { pushService } from '@/services/notifications/push.service';
+import { useContext, useEffect, useEffectEvent, useState } from 'react';
 import { SessionContext } from '@/contexts/SessionContext';
 import type { Notice } from '@/services/notifications/notifications.types';
 
@@ -24,6 +26,21 @@ export function useNavigation() {
     finally { setBusy(false); }
   }
   useEffect(() => { const timer = setTimeout(() => void handleNotifications(), 0); return () => clearTimeout(timer); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const onNotice = useEffectEvent((pressed: boolean) => {
+    if (pressed) setOpen(true);
+    void handleNotifications();
+  });
+  useEffect(() => {
+    const refresh = () => onNotice(false);
+    const timer = setInterval(refresh, 30000);
+    const listener = DeviceEventEmitter.addListener('reciboFirmado', refresh);
+    return () => { clearInterval(timer); listener.remove(); };
+  }, []);
+  const token = session?.token;
+  const apiUrl = session?.apiUrl;
+  useEffect(() => {
+    if (token && apiUrl) return pushService.listen({ token, apiUrl }, pressed => onNotice(pressed));
+  }, [token, apiUrl]);
   async function handleRead(item: Notice) {
     if (!session || busy || item.leida) return;
     setBusy(true);

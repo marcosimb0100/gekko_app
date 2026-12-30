@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "324037333284",
+    "project_id": "gekko-5a0a5",
+    "storage_bucket": "gekko-5a0a5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:324037333284:android:3b13daaad8774d2a0563b1",
+        "android_client_info": {
+          "package_name": "mx.app.gekko"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCl-RzWdhku2-tbSsqgOZhkHJWbqv2lhLc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

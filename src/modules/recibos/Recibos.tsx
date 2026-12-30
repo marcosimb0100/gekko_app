@@ -12,7 +12,7 @@ export default function ReceiptsScreen() {
     data={items} keyExtractor={item => item.id} refreshing={busy}
     onRefresh={handleRefresh}
     ListHeaderComponent={<Text style={styles.title}><FontAwesome6 name="signature" solid size={22} color="#00ACC1" /> Mis recibos de efectivo</Text>}
-    ListEmptyComponent={<Text style={styles.text}>{busy ? 'Consultando...' : error || 'No tienes recibos en esta p\u00e1gina.'}</Text>}
+    ListEmptyComponent={<Text style={styles.text}>{busy ? 'Consultando...' : error || 'No tienes recibos pendientes de firma.'}</Text>}
     renderItem={({ item }) => <View style={styles.card}>
       <Text style={styles.status}>{item.estado}</Text>
       <Text style={styles.title}>{money.format(item.importe_centavos / 100)} MXN</Text>

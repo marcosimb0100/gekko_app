@@ -1,4 +1,5 @@
 import { apiForCompany, environment } from '@/constants/connection';
+import { pushService } from '@/services/notifications/push.service';
 import { authService } from '@/services/auth/auth.service';
 import { useEffect, useState } from 'react';
 import { storageService } from '@/services/storage/storage.service';
@@ -68,6 +69,7 @@ export function useLogin({ connection, onUnlink }: Pick<LoginProps, 'connection'
   }
 
   async function handleLogout() {
+    if (session) await pushService.remove(session);
     try {
       await storageService.remove(sessionKey);
       setPassword('');

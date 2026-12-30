@@ -1,1 +1,5 @@
-export { default } from '@/modules/operaciones-cfdi/OperacionesCfdi';
+import { Redirect } from 'expo-router';
+
+export default function LegacyRoute() {
+  return <Redirect href="/" />;
+}

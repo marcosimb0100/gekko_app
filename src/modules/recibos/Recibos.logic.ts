@@ -1,3 +1,4 @@
+import { DeviceEventEmitter } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useContext, useState } from 'react';
 import { SessionContext } from '@/contexts/SessionContext';
@@ -26,7 +27,7 @@ export function useRecibos() {
     setError('');
     consultarRecibos(api, token, offset, refresh, controller.signal).then(result => {
       if (active) {
-        setItems(result.recibos);
+        setItems(result.recibos.filter(r => r.estado === 'Pendiente de firma'));
         setMore(result.hay_mas);
       }
     }).catch(() => {
@@ -78,7 +79,10 @@ export function useRecibos() {
     setWarning('');
     try {
       await firmarRecibo(api, token, selected.id, strokes, receiver.trim());
-      setItems(list => list.map(r => r.id === selected.id ? { ...r, estado: 'Firmado', recibido_por: receiver.trim() } : r));
+      DeviceEventEmitter.emit('reciboFirmado');
+      setItems(list => list.filter(r => r.id !== selected.id));
+      if (items.length === 1 && !more && offset > 0) setOffset(offset - 20);
+      else if (more) setRefresh(n => n + 1);
       setSelected(null);
       handleClear();
     } catch (e) {

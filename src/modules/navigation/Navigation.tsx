@@ -24,7 +24,6 @@ export default function AppNavigation() {
     </View></View>
     <Tabs style={styles.screen}><TabSlot style={styles.screen} /><TabList style={styles.bottom}>
       <TabTrigger name="home" href="/" asChild><TabButton icon="home">Inicio</TabButton></TabTrigger>
-      <TabTrigger name="cfdi" href="/operaciones-cfdi" asChild><TabButton icon="cloud">Operaciones CFDI</TabButton></TabTrigger>
       <TabTrigger name="finance" href="/finanzas" asChild><TabButton icon="money">Finanzas</TabButton></TabTrigger>
       <TabTrigger name="profile" href="/perfil" style={{ display: 'none' }} />
     </TabList></Tabs>
